@@ -9,6 +9,9 @@ import RegisterPage from "./pages/RegisterPage";
 import ProtectedRoute from "./components/ProtectedRoute";
 import SpaceBookingPage from "./pages/SpaceBookingPage";
 import { ReadingListProvider } from "./context/ReadingListContext";
+import AdminDashboard from "./pages/AdminDashboard";
+import AdminBorrowRequests from './pages/AdminBorrowRequests';
+import AdminBookings from './pages/AdminBookings';
 
 function App() {
   return (
@@ -38,6 +41,30 @@ function App() {
           />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
+          <Route
+            path="/admin"
+            element={
+              <ProtectedRoute allowedRoles={['LIBRARIAN']}>
+                <AdminDashboard />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/borrow-requests"
+            element={
+              <ProtectedRoute allowedRoles={['LIBRARIAN']}>
+                <AdminBorrowRequests />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/bookings"
+            element={
+              <ProtectedRoute allowedRoles={['LIBRARIAN']}>
+                <AdminBookings />
+              </ProtectedRoute>
+            }
+          />
         </Routes>
       </div>
     </ReadingListProvider>

@@ -1,17 +1,16 @@
-
-import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import api from '../services/api';
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import api from "../services/api";
 
 function LoginPage() {
   const navigate = useNavigate();
 
   const [formData, setFormData] = useState({
-    email: '',
-    password: '',
+    email: "",
+    password: "",
   });
 
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
   const handleChange = (event) => {
@@ -24,20 +23,27 @@ function LoginPage() {
   const handleSubmit = async (event) => {
     event.preventDefault();
 
-    setError('');
+    setError("");
     setLoading(true);
 
     try {
-      const response = await api.post('/auth/login', formData);
+      const response = await api.post("/auth/login", formData);
 
       const token = response.data.access_token;
+      const user = response.data.user;
 
-      localStorage.setItem('access_token', token);
+      localStorage.setItem("access_token", token);
+      localStorage.setItem("user", JSON.stringify(user));
 
-      navigate('/');
+      if (user.role === "LIBRARIAN") {
+        navigate("/admin");
+      } else {
+        navigate("/");
+      }
     } catch (error) {
       setError(
-        error.response?.data?.message || 'Login failed. Check your credentials.',
+        error.response?.data?.message ||
+          "Login failed. Check your credentials.",
       );
     } finally {
       setLoading(false);
@@ -74,10 +80,10 @@ function LoginPage() {
           />
         </div>
 
-        {error && <p style={{ color: 'red' }}>{error}</p>}
+        {error && <p style={{ color: "red" }}>{error}</p>}
 
         <button type="submit" disabled={loading}>
-          {loading ? 'Logging in...' : 'Login'}
+          {loading ? "Logging in..." : "Login"}
         </button>
       </form>
 

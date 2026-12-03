@@ -1,9 +1,4 @@
-
-import {
-  Injectable,
-  CanActivate,
-  ExecutionContext,
-} from '@nestjs/common';
+import { Injectable, CanActivate, ExecutionContext } from '@nestjs/common';
 
 import { Reflector } from '@nestjs/core';
 import { ROLES_KEY } from './roles.decorator.js';
@@ -25,6 +20,8 @@ export class RolesGuard implements CanActivate {
     const request = context.switchToHttp().getRequest();
 
     const user = request.user;
+
+    
 
     return requiredRoles.includes(user?.role);
   }

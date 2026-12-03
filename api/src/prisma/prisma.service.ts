@@ -1,12 +1,7 @@
-
 import 'dotenv/config';
-import {
-  Injectable,
-  OnModuleInit,
-  OnModuleDestroy,
-} from '@nestjs/common';
+import { Injectable, OnModuleInit, OnModuleDestroy } from '@nestjs/common';
 
-import { PrismaPg } from '@prisma/adapter-pg';
+import { PrismaNeon } from '@prisma/adapter-neon';
 import { PrismaClient } from '../generated/prisma/client.js';
 @Injectable()
 export class PrismaService
@@ -20,9 +15,17 @@ export class PrismaService
       throw new Error('DATABASE_URL is not defined');
     }
 
-    const adapter = new PrismaPg({ connectionString });
+    const adapter = new PrismaNeon({
+      connectionString,
+    });
 
-    super({ adapter });
+    super({
+      adapter,
+      transactionOptions: {
+        maxWait: 10000,
+        timeout: 20000,
+      },
+    });
   }
 
   async onModuleInit() {
@@ -33,4 +36,3 @@ export class PrismaService
     await this.$disconnect();
   }
 }
-
