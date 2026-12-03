@@ -9,7 +9,11 @@ function BookCard({ book }) {
     (item) => item.id === book.id
   );
 
+  const isAvailable = book.availableCopies > 0;
+
   const handleAddToReadingList = () => {
+    if (isAdded) return;
+
     dispatch({
       type: 'ADD_BOOK',
       payload: book,
@@ -17,24 +21,60 @@ function BookCard({ book }) {
   };
 
   return (
-    <div className="book-card">
-      <h3>{book.title}</h3>
-      <p>Author: {book.author}</p>
-      <p>ISBN: {book.isbn}</p>
-      <p>Available copies: {book.availableCopies}</p>
-      <p>Genre: {book.genre?.name || 'Uncategorized'}</p>
+    <article className="book-card">
+      <div className="book-cover">
+        <div className="book-cover-decoration">
+          <span>📖</span>
+          <small>CAMPUS LIBRARY</small>
+        </div>
 
-      <button
-        onClick={handleAddToReadingList}
-        disabled={isAdded}
-      >
-        {isAdded ? 'Added to Reading List' : 'Add to Reading List'}
-      </button>
+        <div className="book-cover-title">
+          {book.title}
+        </div>
 
-      <br />
+        <div className="book-cover-author">
+          {book.author}
+        </div>
+      </div>
 
-      <Link to={`/books/${book.id}`}>View Details</Link>
-    </div>
+      <div className="book-card-content">
+        <span className="book-genre">
+          {book.genre?.name || 'Uncategorized'}
+        </span>
+
+        <h3>{book.title}</h3>
+
+        <p className="book-author">
+          by {book.author}
+        </p>
+
+        <div className="book-availability">
+          <span className={`availability-dot ${isAvailable ? 'available' : 'unavailable'}`} />
+          <span>
+            {isAvailable
+              ? `${book.availableCopies} copies available`
+              : 'Currently unavailable'}
+          </span>
+        </div>
+
+        <div className="book-card-actions">
+          <Link
+            to={`/books/${book.id}`}
+            className="book-details-button"
+          >
+            View Details
+          </Link>
+
+          <button
+            onClick={handleAddToReadingList}
+            disabled={isAdded}
+            className={`reading-list-button ${isAdded ? 'added' : ''}`}
+          >
+            {isAdded ? '✓ Added' : '+ Reading List'}
+          </button>
+        </div>
+      </div>
+    </article>
   );
 }
 

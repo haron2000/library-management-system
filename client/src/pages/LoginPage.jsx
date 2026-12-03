@@ -38,7 +38,7 @@ function LoginPage() {
       if (user.role === "LIBRARIAN") {
         navigate("/admin");
       } else {
-        navigate("/");
+        navigate("/my-library");
       }
     } catch (error) {
       setError(
