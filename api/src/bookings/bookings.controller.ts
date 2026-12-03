@@ -49,4 +49,8 @@ export class BookingsController {
   ) {
     return this.bookingsService.updateStatus(id, dto.status);
   }
+  @Get('spaces')
+  findSpaces() {
+    return this.bookingsService.findSpaces();
+  }
 }

@@ -69,6 +69,14 @@ export class BookingsService {
     });
   }
 
+  async findSpaces() {
+    return this.prisma.space.findMany({
+      orderBy: {
+        name: 'asc',
+      },
+    });
+  }
+
   async findAll() {
     return this.prisma.booking.findMany({
       include: {

@@ -55,5 +55,9 @@ export class BorrowRequestsController {
   ) {
     return this.borrowRequestsService.updateStatus(id, dto);
   }
-  
+
+  @Get('my-requests')
+  findMyRequests(@Request() req: AuthenticatedRequest) {
+    return this.borrowRequestsService.findMyRequests(req.user.userId);
+  }
 }
