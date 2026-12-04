@@ -1,125 +1,213 @@
 # Library Management System
 
-A full-stack library management system designed to streamline library operations, book borrowing, and study-space reservations.
+A full-stack Library Management System designed to simplify library operations, manage book borrowing, and streamline study-space reservations. The application provides separate experiences for patrons and librarians, with secure authentication and role-based access control.
+
+## Live Application
+
+- **Frontend:** https://library-management-system-sable-three.vercel.app/
+- **Backend API:** https://library-management-api-zzbb.onrender.com/
+- **GitHub Repository:** https://github.com/haron2000/library-management-system
 
 ## Features
 
-### Patrons
-- Register and log in securely.
-- Browse the book catalogue.
-- Search and filter books.
-- View individual book details.
-- Manage a personal reading list.
-- Submit borrowing requests.
-- Book available study spaces.
+### 1. Patron Features
 
-### Librarians
+- Register and log in securely.
+- Browse the library book catalogue.
+- Search and filter books by genre.
+- Sort books by title and author.
+- View individual book details and availability.
+- Add and remove books from a personal reading list.
+- Submit book borrowing requests.
+- View and book available study spaces.
+
+### 2. Librarian Features
+
 - Access a protected administration dashboard.
 - View and manage borrowing requests.
 - Approve or cancel borrowing requests.
-- Record borrowed and returned books.
+- Record book issuance and returns.
 - Automatically calculate overdue fines.
-- View and manage study-space bookings.
-- Confirm or cancel bookings.
+- Manage book availability and borrowing records.
+- View, confirm and cancel study-space bookings.
+- Access a weekly study-space booking calendar.
 
-### System capabilities
+### 3. Advanced Feature: Weekly Study-Space Booking Calendar
+
+The system includes a weekly calendar that allows librarians to:
+
+- View study-space bookings organised by day.
+- Navigate between previous and upcoming weeks.
+- View booking times, spaces, patrons and statuses.
+- Monitor pending, confirmed and cancelled bookings.
+- Manage booking confirmations and cancellations.
+
+The booking system also checks for overlapping reservations to prevent conflicting bookings for the same study space.
+
+### 4. System Capabilities
+
 - JWT-based authentication.
 - Role-based access control.
-- Database-backed book and user management.
-- Server-side study-space booking conflict detection.
-- Automated fine calculation.
-- REST API architecture.
+- Database-backed book, user and booking management.
+- Server-side validation.
+- Study-space booking conflict detection.
+- Automated overdue fine calculation.
+- RESTful API architecture.
+- Responsive frontend interface.
 
 ## Technology Stack
 
-**Frontend**
+### Frontend
 - React
 - Vite
 - React Router
 - Axios
+- CSS
 
-**Backend**
+### Backend
+- Node.js
 - NestJS
 - Prisma ORM
-- PostgreSQL (Neon)
+- PostgreSQL
+- Neon Database
 - JWT Authentication
+- Passport.js
 
-**Testing**
+### Testing
 - Vitest
+- Supertest
+- NestJS Testing Utilities
+
+### Deployment
+- Vercel – Frontend hosting
+- Render – Backend hosting
+- Neon – PostgreSQL database hosting
+- GitHub – Source code management
 
 ## Project Structure
 
 ```text
 library-management-system/
-├── api/       # NestJS backend
-└── client/    # React frontend
+│
+├── api/
+│   ├── prisma/
+│   │   ├── migrations/
+│   │   ├── schema.prisma
+│   │   └── seed.ts
+│   │
+│   ├── src/
+│   │   ├── auth/
+│   │   ├── books/
+│   │   ├── genres/
+│   │   ├── borrow-requests/
+│   │   ├── bookings/
+│   │   ├── prisma/
+│   │   └── app.module.ts
+│   │
+│   ├── test/
+│   └── package.json
+│
+├── client/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── context/
+│   │   ├── layouts/
+│   │   ├── services/
+│   │   └── App.jsx
+│   │
+│   └── package.json
+│
+└── README.md
 ```
 
 ## Getting Started
 
 ### Prerequisites
-- Node.js and npm
-- PostgreSQL database
 
-### 1. Clone the repository
+Make sure you have the following installed:
+
+- Node.js
+- npm
+- PostgreSQL database or a Neon PostgreSQL database
+- Git
+
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/haron2000/library-management-system.git
+
 cd library-management-system
 ```
 
-### 2. Configure the backend
+### 2. Set Up the Backend
+
+Navigate to the API directory:
 
 ```bash
 cd api
 npm install
 ```
 
-Create an `.env` file in the `api` directory:
+Create a `.env` file inside the `api` directory:
 
 ```env
 DATABASE_URL="your_postgresql_connection_string"
 JWT_SECRET="your_secret_key"
 ```
 
-Run database migrations:
+Generate the Prisma Client:
+
+```bash
+npx prisma generate
+```
+
+Apply database migrations:
 
 ```bash
 npx prisma migrate dev
 ```
 
-Start the backend:
+Start the backend development server:
 
 ```bash
 npm run start:dev
 ```
 
-The API runs at `http://localhost:3000`.
+The backend API will run at:
 
-### 3. Configure the frontend
+`http://localhost:3000`
 
-Open another terminal:
+### 3. Set Up the Frontend
+
+Open another terminal and navigate to the client directory:
 
 ```bash
 cd client
 npm install
 ```
 
-Create a `.env` file in the `client` directory:
+Create a `.env` file inside the `client` directory:
 
 ```env
 VITE_API_URL=http://localhost:3000
 ```
 
-Start the frontend:
+Start the frontend development server:
 
 ```bash
 npm run dev
 ```
 
-The application runs at `http://localhost:5173`.
+The frontend will run at:
+
+`http://localhost:5173`
 
 ## Testing
+
+The project includes unit tests and end-to-end tests.
+
+### Unit Tests
 
 From the `api` directory:
 
@@ -127,17 +215,37 @@ From the `api` directory:
 npx vitest run
 ```
 
-Build the backend:
+### End-to-End Tests
+
+```bash
+npm run test:e2e
+```
+
+### Backend Production Build
 
 ```bash
 npm run build
 ```
 
-Build the frontend from the `client` directory:
+### Frontend Production Build
+
+From the `client` directory:
 
 ```bash
 npm run build
 ```
+
+### Test Results
+
+The following tests passed during project verification:
+
+| Test Category | Passed |
+|---|---:|
+| Unit tests | 18 |
+| End-to-end tests | 23 |
+| Total | 41 |
+
+Both frontend and backend production builds completed successfully.
 
 ## Main API Endpoints
 
@@ -145,21 +253,48 @@ npm run build
 |---|---|---|
 | POST | `/auth/register` | Register a user |
 | POST | `/auth/login` | Authenticate a user |
+| GET | `/books` | Retrieve books |
+| GET | `/books/:id` | Retrieve book details |
+| GET | `/genres` | Retrieve book genres |
 | POST | `/borrow-requests` | Submit borrowing requests |
-| GET | `/borrow-requests/admin/borrow-requests` | View borrowing requests (librarian) |
-| PATCH | `/borrow-requests/admin/borrow-requests/:id` | Update request status (librarian) |
+| GET | `/borrow-requests/my-requests` | View personal borrowing requests |
+| GET | `/borrow-requests/admin/borrow-requests` | View all borrowing requests (librarian) |
+| PATCH | `/borrow-requests/admin/borrow-requests/:id` | Update borrowing request status (librarian) |
+| GET | `/bookings/spaces` | Retrieve available study spaces |
 | POST | `/bookings` | Create a study-space booking |
-| GET | `/bookings/admin/bookings` | View bookings (librarian) |
+| GET | `/bookings/admin/bookings` | View all bookings (librarian) |
 | PATCH | `/bookings/admin/bookings/:id` | Update booking status (librarian) |
+
+Protected endpoints require authentication, and librarian endpoints require the appropriate role.
 
 ## Security
 
-- Protected endpoints require JWT authentication.
-- Librarian operations are protected by role-based authorization.
-- Environment secrets should never be committed to GitHub.
+- JWT authentication protects restricted API endpoints.
+- Role-based authorization separates patron and librarian privileges.
+- Passwords are securely hashed.
+- Environment variables are used for sensitive configuration.
+- Database access is managed through Prisma ORM.
+- Booking conflicts are validated on the server.
+
+Never commit `.env` files, database credentials or JWT secrets to GitHub.
+
+## Deployment
+
+The application is deployed using:
+
+- **Vercel:** React frontend.
+- **Render:** NestJS backend.
+- **Neon:** PostgreSQL database.
+
+For detailed deployment instructions and production configuration, see [DEPLOYMENT.md](./DEPLOYMENT.md).
 
 ## Author
 
 **Haron Mwilu Mwania**
 
 GitHub: [haron2000](https://github.com/haron2000)
+
+## Project Purpose
+
+This project demonstrates the application of full-stack software engineering concepts, including frontend development, backend API development, relational database management, authentication, authorization, automated testing and cloud deployment.
+
