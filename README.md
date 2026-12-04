@@ -55,6 +55,27 @@ The booking system also checks for overlapping reservations to prevent conflicti
 - RESTful API architecture.
 - Responsive frontend interface.
 
+## Screenshots
+
+### 1. Book Catalogue
+Browse available books, search by title or author, and filter by genre.
+
+![Book Catalogue](docs/screenshots/book-catalogue.png)
+
+### 2. Librarian Dashboard
+View the library overview and key management statistics.
+
+![Librarian Dashboard](docs/screenshots/librarian-dashboard.png)
+
+### 3. Borrowing Management
+Manage patron borrowing requests and track their statuses.
+
+![Borrowing Management](docs/screenshots/borrowing-management.png)
+
+### 4. Study-Space Calendar
+View weekly study-space bookings and manage room availability.
+
+![Study-Space Calendar](docs/screenshots/study-space-calendar.png)
 ## Technology Stack
 
 ### Frontend
